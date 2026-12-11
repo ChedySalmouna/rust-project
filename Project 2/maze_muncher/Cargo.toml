@@ -1,0 +1,9 @@
+[package]
+name = "maze_muncher"
+version = "0.1.0"
+edition = "2021"
+description = "Maze Muncher: a small maze game (hamster vs spider). Rust practical assignment 2, Dioxus GUI."
+
+[dependencies]
+dioxus = { version = "0.7", features = ["desktop"] }
+tokio = { version = "1", features = ["time"] }

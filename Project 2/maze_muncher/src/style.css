@@ -1,0 +1,73 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #070b08; overflow: hidden; font-family: "Segoe UI", system-ui, sans-serif; color: #eef5ec; }
+button { font: inherit; color: inherit; cursor: pointer; border: none; }
+.root { display: flex; gap: 26px; height: 100vh; padding: 22px; outline: none; }
+.dim { color: #a6c2a8; margin: 4px 0 12px; }
+
+/* board: night-time hedge maze */
+.stage { display: flex; align-items: center; }
+.board-wrap { position: relative; }
+.board { display: grid; padding: 8px; border-radius: 16px; background: #0b130d; box-shadow: 0 0 0 3px #3f8f4f, 0 0 34px rgba(90, 210, 120, .3); }
+.board.powered { box-shadow: 0 0 0 3px #ffc21a, 0 0 40px rgba(255, 194, 26, .55); }
+.t { display: flex; align-items: center; justify-content: center; position: relative; background: #0b130d; }
+.t.wall { margin: 1px; border-radius: 34%; background: radial-gradient(circle at 32% 28%, #57c06c, #2f8a45 45%, #1d5c2d); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .28); }
+.t.glow { background: radial-gradient(circle, rgba(255, 204, 51, .75), rgba(255, 157, 0, .3) 40%, #0b130d 70%); }
+.seed { width: 20%; height: 20%; border-radius: 50%; background: #fff0b0; box-shadow: 0 0 8px #ffd966; }
+.star, .door.open { animation: pulse .7s ease-in-out infinite alternate; }
+.fruit { animation: bob .9s ease-in-out infinite alternate; }
+.door { opacity: .55; font-size: 80%; }
+.door.open { opacity: 1; font-size: 100%; }
+.hero { font-size: 135%; animation: hop .26s ease-in-out infinite alternate; }
+.hero.blink { animation: hop .26s infinite alternate, blink .18s steps(1) infinite; }
+.spider { font-size: 125%; animation: scuttle .2s ease-in-out infinite alternate; }
+.spider.scared { filter: grayscale(1) brightness(2.2); animation: shiver .08s linear infinite alternate; }
+.spider.flash { animation: shiver .08s infinite alternate, blink .28s steps(1) infinite; }
+.spider.sleep { opacity: .35; filter: grayscale(1); animation: none; }
+@keyframes pulse { from { transform: scale(.85); } to { transform: scale(1.1); } }
+@keyframes bob { from { transform: translateY(-8%); } to { transform: translateY(8%); } }
+@keyframes hop { from { transform: translateY(4%) scale(1, .94); } to { transform: translateY(-6%) scale(.96, 1.04); } }
+@keyframes blink { 50% { opacity: .2; } }
+@keyframes scuttle { from { transform: translateX(-5%) rotate(-6deg); } to { transform: translateX(5%) rotate(6deg); } }
+@keyframes shiver { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+
+/* pop-ups and overlays */
+.toast { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); padding: 10px 20px; border-radius: 999px; font-weight: 800; font-size: 18px; white-space: nowrap; background: #101a12; border: 2px solid; pointer-events: none; z-index: 5; }
+.toast.gold { color: #ffd84d; } .toast.pink { color: #ff86b0; } .toast.green { color: #5ff5a8; } .toast.orange { color: #ffae5c; } .toast.red { color: #ff6b6b; }
+.ready { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0a140c; border: 2px solid #3f8f4f; padding: 8px 16px; border-radius: 999px; font-weight: 700; pointer-events: none; }
+.overlay { position: absolute; inset: 0; border-radius: 16px; background: rgba(4, 8, 5, .82); display: flex; align-items: center; justify-content: center; z-index: 6; }
+.card { background: #111b13; border: 2px solid #3f8f4f; border-radius: 18px; padding: 22px 28px; text-align: center; }
+.card h2 { margin: 0; font-size: 30px; }
+.good { color: #ffd84d; } .bad { color: #ff7b7b; }
+.modes { display: flex; gap: 12px; }
+.mode { width: 220px; background: #18261b; border: 2px solid #2b4a30; border-radius: 14px; padding: 14px; text-align: left; }
+.mode:hover { border-color: #ffcc33; }
+.mode b { font-size: 19px; } .mode p { margin: 6px 0 0; color: #a6c2a8; font-size: 13px; }
+.breakdown { display: grid; grid-template-columns: auto auto; gap: 8px 24px; text-align: left; margin: 0 auto; width: max-content; }
+.breakdown span { color: #a6c2a8; } .big { font-size: 26px; }
+.best { color: #ffd84d; font-weight: 800; }
+.hint { color: #6f8a72; font-size: 12px; margin-top: 12px; }
+
+/* side panel */
+.panel { flex: 1; min-width: 320px; }
+h1 { margin: 0; font-size: 34px; background: linear-gradient(90deg, #8be36a, #ffcc33); -webkit-background-clip: text; color: transparent; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.row.center { justify-content: center; }
+.pill { background: #121d14; padding: 7px 12px; border-radius: 999px; border: 2px solid transparent; font-size: 14px; }
+.pill.active { border-color: #8be36a; }
+.score-card { display: flex; justify-content: space-between; margin-top: 14px; background: #142217; border-radius: 14px; padding: 12px 16px; }
+.score-card div { display: flex; flex-direction: column; }
+.score { font-size: 44px; font-weight: 900; color: #ffcc33; }
+.k { font-size: 11px; color: #7d9c80; text-transform: uppercase; letter-spacing: 1px; }
+.lives { font-size: 26px; } .heart { color: #ff5c7a; } .heart.lost { color: #2b3a2e; }
+.clock { font-size: 34px; font-weight: 900; color: #8be36a; } .clock.danger { color: #ff6b6b; animation: pulse .5s infinite alternate; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 12px; }
+.stats div { background: #121d14; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; }
+.v { font-size: 19px; font-weight: 800; }
+.progress { height: 12px; background: #121d14; border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: linear-gradient(90deg, #ffcc33, #5ff5a8); }
+.fill.gold { background: #ffcc33; }
+.power-box { margin-top: 10px; background: #2b2410; border: 2px solid #ffcc33; border-radius: 12px; padding: 8px 12px; font-weight: 800; color: #ffd84d; }
+.legend { color: #a6c2a8; font-size: 14px; margin-top: 14px; }
+.primary { background: linear-gradient(135deg, #8be36a, #ffcc33); color: #0f1a0c; padding: 11px 20px; border-radius: 10px; font-weight: 800; }
+.ghost { background: #121d14; padding: 10px 14px; border-radius: 10px; }
+.ghost:hover, .pill:hover { background: #1b2c1e; }
